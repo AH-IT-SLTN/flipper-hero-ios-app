@@ -66,43 +66,8 @@ final class AppModel {
 
     nonisolated static let autoApproveKey = "autoApproveMedium"
     nonisolated static let autoConnectKey = "autoConnect"
-    nonisolated static let usageAnalyticsKey = "usageAnalytics"
     let defaults: UserDefaults
     private(set) var isDemo: Bool
-    private(set) var usageAnalyticsEnabled: Bool
-    private let usageAnalytics: RybbitUsageAnalytics
-    private var analyticsLaunched = false
-
-    func setUsageAnalytics(_ enabled: Bool) {
-        usageAnalyticsEnabled = enabled
-        defaults.set(enabled, forKey: Self.usageAnalyticsKey)
-        Task {
-            await usageAnalytics.setEnabled(enabled)
-            if enabled {
-                await trackUsageEvent(.app_open)
-                await trackUsageScreen()
-            }
-        }
-    }
-
-    func trackAppOpen() {
-        guard !analyticsLaunched else { return }
-        analyticsLaunched = true
-        Task { await trackUsageEvent(.app_open) }
-    }
-
-    func trackUsageScreen() async {
-        #if !DEBUG
-        guard RybbitUsageAnalytics.Screen.allCases.indices.contains(selectedTab) else { return }
-        await usageAnalytics.screen(RybbitUsageAnalytics.Screen.allCases[selectedTab])
-        #endif
-    }
-
-    private func trackUsageEvent(_ event: RybbitUsageAnalytics.Event) async {
-        #if !DEBUG
-        await usageAnalytics.event(event)
-        #endif
-    }
     nonisolated static let speakRepliesKey = "speakReplies"
     nonisolated static let knownDevicesKey = "knownFlipperIDs"
     nonisolated static let lastDeviceKey = "lastFlipperID"
@@ -148,15 +113,6 @@ final class AppModel {
         let store = Self.makeDefaults(demo: demo)
         self.isDemo = demo
         self.defaults = store
-        let analyticsEnabled = store.bool(forKey: Self.usageAnalyticsKey)
-        self.usageAnalyticsEnabled = analyticsEnabled
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-        #if FLIPPERHERO_STORE
-        let edition = "store"
-        #else
-        let edition = "full"
-        #endif
-        self.usageAnalytics = RybbitUsageAnalytics(siteID: "60", version: version, edition: edition, enabled: analyticsEnabled)
         self.speakReplies = store.bool(forKey: Self.speakRepliesKey)
         self.autoApproveMedium = store.bool(forKey: Self.autoApproveKey)
         self.autoConnect = store.object(forKey: Self.autoConnectKey) as? Bool ?? true
@@ -251,8 +207,7 @@ final class AppModel {
             model: currentModel, apiKeyStored: hasAPIKey && !isDemo,
             provider: aiProvider.rawValue, apiBaseURL: aiSettings.baseURL,
             engagementActive: engagement.active,
-            engagementSummary: engagement.active ? engagement.profile.summary : "off",
-            usageAnalytics: usageAnalyticsEnabled
+            engagementSummary: engagement.active ? engagement.profile.summary : "off"
         )
     }
 
@@ -660,13 +615,11 @@ final class AppModel {
                     Task { @MainActor in self?.apply(event) }
                 }
                 chat.append(ChatEntry(kind: .assistant, text: answer))
-                await trackUsageEvent(.agent_completed)
                 if speakReplies { speaker.speak(answer) }
             } catch is CancellationError {
                 // User cancelled or disconnected intentionally.
             } catch {
                 chat.append(ChatEntry(kind: .error, text: "\(error)"))
-                await trackUsageEvent(.agent_failed)
             }
         }
         sendTask = activeTask

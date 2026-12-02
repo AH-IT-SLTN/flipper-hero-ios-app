@@ -1,28 +1,20 @@
 # FlipperHero Privacy Policy / Datenschutzerklärung
 
-Last updated / Stand: 4 November 2026
+Last updated / Stand: 2 December 2026
 
 ## English
 
-FlipperHero is published by anycast.io UG (haftungsbeschrankt). It has no
-FlipperHero account or login, no advertising, and no crash-reporting service.
-Optional usage statistics go to our Rybbit service only when you enable them.
-Optional AI requests go to the provider you select, as described below.
+This build of FlipperHero is published by:
 
-### Optional usage analytics
+Adam Hermann, ITSLTN
+Postfach 11 05
+65233 Hochheim
+Germany
 
-“Share usage statistics” is off by default in Settings. When enabled, screen names,
-basic app-open and completed/failed agent-request events, app version and edition
-are sent over HTTPS to `https://stats.2342.dev`. iOS uses its own Rybbit project,
-separate from Android and the website. A random session ID exists only in memory
-and changes when the app process restarts or the setting changes. It is not an
-advertising or persistent device identifier. The service also receives your IP
-address and iOS version and may derive approximate location and device statistics.
-
-Analytics exclude chat text, photos, provider keys, model IDs, Flipper names,
-Bluetooth addresses, file paths, file contents, tool arguments and raw errors.
-Disable the setting at any time to stop future events. Debug builds do not send
-analytics. There is no advertising, cross-app tracking or analytics SDK.
+It is based on the open-source FlipperHero project. The app has no account or
+login, no advertising, no usage analytics, no tracking and no crash-reporting
+service. The publisher does not run a server that receives your data. Optional
+AI requests go directly to the provider you select, as described below.
 
 ### Data on your devices
 
@@ -37,8 +29,9 @@ app rather than offloading it; any device backups are managed by iOS.
 ### Optional AI features and external services
 
 AI chat requires your own provider account, API key and any applicable provider
-credits. Choose OpenRouter, 2342.ai, Blackbit, OrcaRouter, Z.ai, Kimi, Qwen Cloud
-or MiniMax in Settings. Requests go directly from your iPhone to the selected service over HTTPS,
+credits. Choose OpenRouter, 2342.ai, Blackbit, OrcaRouter, Z.ai, Kimi, Qwen Cloud,
+MiniMax, or a custom OpenAI-compatible service at an HTTPS address you enter yourself,
+in Settings. Requests go directly from your iPhone to the selected service over HTTPS,
 authenticated with your key. Requests include the conversation, any attached
 photos, device inventory information, and results of agent actions, which may
 include file names, file contents and Flipper screen images. In the open-source
@@ -76,37 +69,31 @@ the system speech synthesizer.
 
 ### Support and privacy questions
 
-Support is available through [GitHub Issues](https://github.com/flipper-hero/ios-app/issues).
+Support is available through [GitHub Issues](https://github.com/AH-IT-SLTN/flipper-hero-ios-app/issues).
 Issues are public. Do not include API keys, private files or personal information.
 GitHub processes information you submit under its own privacy policy. For a
-private privacy request, contact the publisher using the contact details on the
-app's App Store developer page.
+private privacy request, write to the postal address above or use the contact
+details on the app's App Store developer page.
+
+Because the publisher does not receive or store your personal data, there is
+normally nothing to access or delete on our side. Data held by your AI provider,
+Apple or GitHub is subject to their own policies. You may lodge a complaint with
+a data protection supervisory authority.
 
 ## Deutsch
 
-FlipperHero wird von anycast.io UG (haftungsbeschrankt) veröffentlicht. Die App
-hat kein eigenes Benutzerkonto und keinen Login, keine Werbung und keinen
-Dienst für Absturzberichte. Optionale Nutzungsstatistiken gehen nur nach deiner
-Aktivierung an unseren Rybbit-Dienst. Optionale KI-Anfragen gehen an den von
+Verantwortlich für diese Version von FlipperHero:
+
+Adam Hermann, ITSLTN
+Postfach 11 05
+65233 Hochheim
+Deutschland
+
+Sie basiert auf dem Open-Source-Projekt FlipperHero. Die App hat kein
+Benutzerkonto und keinen Login, keine Werbung, keine Nutzungsstatistik, kein
+Tracking und keinen Dienst für Absturzberichte. Der Herausgeber betreibt keinen
+Server, der deine Daten empfängt. Optionale KI-Anfragen gehen direkt an den von
 dir gewählten Anbieter, wie unten beschrieben.
-
-### Optionale Nutzungsstatistik
-
-„Nutzungsstatistik teilen“ ist in den Einstellungen standardmäßig ausgeschaltet.
-Nach dem Einschalten werden Bildschirmnamen, App-Starts, erfolgreiche oder
-fehlgeschlagene Agent-Anfragen sowie App-Version und Edition per HTTPS an
-`https://stats.2342.dev` gesendet. iOS hat ein eigenes Rybbit-Projekt, getrennt
-von Android und der Website. Eine zufällige Sitzungs-ID bleibt nur im
-Arbeitsspeicher und wechselt beim App-Neustart oder Ändern der Einstellung.
-Sie ist keine Werbe-ID und keine dauerhafte Gerätekennung. Der Dienst erhält
-auch deine IP-Adresse und iOS-Version und kann daraus ungefähre Standort- und
-Gerätestatistiken ableiten.
-
-Chat-Texte, Fotos, API-Schlüssel, Modell-IDs, Flipper-Namen, Bluetooth-Adressen,
-Dateipfade, Dateiinhalte, Werkzeugargumente und Fehlermeldungen werden nicht
-übertragen. Durch Ausschalten stoppst du weitere Ereignisse. Debug-Builds senden
-keine Analysedaten. Es gibt keine Werbung, kein appübergreifendes Tracking und
-kein Analyse-SDK.
 
 ### Daten auf deinen Geräten
 
@@ -124,7 +111,8 @@ verwaltet iOS.
 
 Der KI-Chat benötigt ein eigenes Anbieterkonto, einen API-Schlüssel und
 gegebenenfalls Guthaben beim Anbieter. In den Einstellungen kannst du OpenRouter,
-2342.ai, Blackbit, OrcaRouter, Z.ai, Kimi, Qwen Cloud oder MiniMax auswählen.
+2342.ai, Blackbit, OrcaRouter, Z.ai, Kimi, Qwen Cloud, MiniMax oder einen eigenen
+OpenAI-kompatiblen Dienst unter einer selbst eingetragenen HTTPS-Adresse auswählen.
 Anfragen gehen per HTTPS direkt von deinem iPhone an den gewählten Dienst und werden mit deinem Schlüssel authentifiziert. Sie
 enthalten den Gesprächsverlauf, angehängte Fotos, Geräteinventar und Ergebnisse
 der Agent-Aktionen. Dazu können Dateinamen, Dateiinhalte und Bildschirmbilder des
@@ -166,8 +154,14 @@ Betriebssystems.
 
 ### Support und Datenschutzfragen
 
-Support gibt es über [GitHub Issues](https://github.com/flipper-hero/ios-app/issues).
+Support gibt es über [GitHub Issues](https://github.com/AH-IT-SLTN/flipper-hero-ios-app/issues).
 Issues sind öffentlich. Veröffentliche dort keine API-Schlüssel, privaten Dateien
 oder personenbezogenen Daten. GitHub verarbeitet eingereichte Informationen nach
-seiner eigenen Datenschutzerklärung. Für private Datenschutzanfragen nutze die
-Kontaktdaten des Herausgebers auf der Entwicklerseite im App Store.
+seiner eigenen Datenschutzerklärung. Für private Datenschutzanfragen schreibe an
+die oben genannte Postanschrift oder nutze die Kontaktdaten auf der
+Entwicklerseite im App Store.
+
+Da der Herausgeber keine personenbezogenen Daten von dir erhält oder speichert,
+gibt es bei uns in der Regel nichts zu beauskunften oder zu löschen. Für Daten bei
+deinem KI-Anbieter, bei Apple oder GitHub gelten deren Bestimmungen. Du hast das
+Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.

@@ -84,7 +84,6 @@ final class AISettingsTests: XCTestCase {
         let keys = [
             AISettings.providerKey,
             AISettings.modelKey(.minimax),
-            AppModel.usageAnalyticsKey,
             AppModel.speakRepliesKey,
             AppModel.autoApproveKey,
             AppModel.autoConnectKey,
@@ -97,14 +96,12 @@ final class AISettingsTests: XCTestCase {
 
         demo.selectProvider(.kimi)
         demo.applyAISettings(AISettings(provider: .minimax, model: "demo-model", baseURL: AIProvider.minimax.baseURL))
-        demo.setUsageAnalytics(true)
         demo.setSpeakReplies(true)
         demo.setAutoApproveMedium(true)
         demo.setAutoConnect(false)
 
         XCTAssertEqual(demo.aiProvider, .minimax)
         XCTAssertEqual(demo.currentModel, "demo-model")
-        XCTAssertTrue(demo.usageAnalyticsEnabled)
         XCTAssertTrue(demo.speakReplies)
         XCTAssertTrue(demo.autoApproveMedium)
         XCTAssertFalse(demo.autoConnect)
