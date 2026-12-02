@@ -97,6 +97,18 @@ final class FlipperHeroUITests: XCTestCase {
         XCTAssertTrue(app.buttons["aiTestAndSave"].exists)
     }
 
+    func testCustomProviderAsksForNameAndURL() {
+        let app = launch(tab: 4)
+        let provider = app.buttons["aiProviderPicker"]
+        XCTAssertTrue(provider.waitForExistence(timeout: 5))
+        provider.tap()
+        app.buttons["Custom"].firstMatch.tap()
+        XCTAssertTrue(app.textFields["aiCustomName"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.textFields["aiBaseURL"].exists)
+        XCTAssertTrue(app.secureTextFields["aiAPIKey"].exists)
+        XCTAssertFalse(app.buttons["aiTestAndSave"].isEnabled, "no URL entered yet")
+    }
+
     func testYoloNeedsConfirmationAndShowsTheBadge() {
         let app = launch(tab: 4)
         let toggle = app.switches["YOLO mode"]

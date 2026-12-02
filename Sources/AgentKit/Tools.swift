@@ -346,6 +346,10 @@ public enum ToolInvocation: Sendable, Equatable {
                 throw ToolError.badArguments("unknown AI provider")
             }
             let baseURL = args["base_url"]?.stringValue
+            // The custom endpoint receives the stored key, so only the Settings screen may point it somewhere.
+            if baseURL != nil && provider == .custom {
+                throw ToolError.badArguments("the custom provider's URL can only be changed in Settings")
+            }
             if let baseURL { _ = try provider.validatedBaseURL(baseURL) }
             self = .setProvider(provider, baseURL: baseURL)
         case "list_models": self = .listModels
@@ -585,7 +589,7 @@ public enum ToolCatalog {
                  parameters: object(["enabled": ("boolean", "true to skip medium-risk prompts")], required: ["enabled"])),
         ToolSpec(name: "set_model", description: "Switch the model used for the next chat. Use an ID from list_models or provider documentation.",
                  parameters: object(["model": ("string", "Provider model ID")], required: ["model"])),
-        ToolSpec(name: "set_ai_provider", description: "Select the AI provider for the next chat: openrouter, ai2342, blackbit, orcarouter, zai, kimi, qwen, minimax. Restores its saved model and key. Optional base_url must be an HTTPS API base on that provider's own domain, for regional or coding-plan access. Never reads or writes keys.",
+        ToolSpec(name: "set_ai_provider", description: "Select the AI provider for the next chat: openrouter, ai2342, blackbit, orcarouter, zai, kimi, qwen, minimax, custom. Restores its saved model and key. custom is the user's own OpenAI-compatible endpoint configured in Settings; its URL cannot be set here. Optional base_url for the other providers must be an HTTPS API base on that provider's own domain, for regional or coding-plan access. Never reads or writes keys.",
                  parameters: object(["provider": ("string", "Provider ID"), "base_url": ("string", "Optional regional API base URL")], required: ["provider"])),
         ToolSpec(name: "list_models", description: "Fetch the selected provider's model catalog using its stored key. Credentials are never returned.",
                  parameters: object([:], required: [])),

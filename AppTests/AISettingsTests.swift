@@ -38,6 +38,21 @@ final class AISettingsTests: XCTestCase {
         XCTAssertEqual(AISettings.load(.minimax, defaults: defaults).model, AIProvider.minimax.defaultModel)
     }
 
+    func testCustomProviderKeepsItsOwnNameURLAndModel() {
+        let suite = "FlipperHero.ProviderTests.\(UUID())"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertEqual(AISettings.load(.custom, defaults: defaults).displayName, AIProvider.custom.name)
+        AISettings(provider: .custom, model: "llama-4", baseURL: "https://llm.example.com/v1", name: "  Home lab ")
+            .persist(defaults: defaults)
+        let custom = AISettings.load(.custom, defaults: defaults)
+        XCTAssertEqual(custom.displayName, "Home lab")
+        XCTAssertEqual(custom.baseURL, "https://llm.example.com/v1")
+        XCTAssertEqual(custom.model, "llama-4")
+        XCTAssertEqual(AISettings.load(.kimi, defaults: defaults).displayName, "Kimi")
+        XCTAssertEqual(AISettings.load(.kimi, defaults: defaults).name, "")
+    }
+
     func testRejectedKeyOrEmptyResponseNeverReplacesStoredKey() async throws {
         let settings = AISettings.load(.kimi)
         for (status, reply) in [(401, "OK"), (200, "")] {

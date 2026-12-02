@@ -40,7 +40,7 @@ final class ProviderTests: XCTestCase {
     override func tearDown() { ProviderURLProtocol.handle = nil; super.tearDown() }
 
     func testEveryProviderUsesItsOwnEndpointsAndBearerKey() async throws {
-        for provider in AIProvider.allCases {
+        for provider in AIProvider.allCases where provider != .custom {
             ProviderURLProtocol.handle = { request in
                 XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer test-key")
                 XCTAssertEqual(request.url?.absoluteString, provider.baseURL + "/models")
@@ -119,5 +119,23 @@ final class ProviderTests: XCTestCase {
         for address in ["http://api.moonshot.ai/v1", "https://api.moonshot.ai.evil.example/v1", "https://user:pass@api.moonshot.ai/v1", "https://openrouter.ai/api/v1", "https://api.moonshot.ai:8080/v1"] {
             XCTAssertThrowsError(try AIProvider.kimi.validatedBaseURL(address))
         }
+    }
+
+    func testCustomProviderAcceptsAnyHTTPSHostButNothingElse() async throws {
+        XCTAssertNoThrow(try AIProvider.custom.validatedBaseURL("https://llm.example.com/v1"))
+        XCTAssertNoThrow(try AIProvider.custom.validatedBaseURL("https://gpu-box.local:8443/openai/v1"))
+        for address in ["", "http://llm.example.com/v1", "https://user:pass@llm.example.com/v1",
+                        "https://llm.example.com/v1?key=x", "https://llm.example.com/v1#x", "ftp://llm.example.com"] {
+            XCTAssertThrowsError(try AIProvider.custom.validatedBaseURL(address), address)
+        }
+        XCTAssertNil(AIProvider.custom.documentation)
+        let base = "https://llm.example.com:8443/v1"
+        ProviderURLProtocol.handle = { request in
+            XCTAssertEqual(request.url?.absoluteString, base + "/chat/completions")
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer test-key")
+            return (200, Data(#"{"choices":[{"message":{"role":"assistant","content":"OK"}}]}"#.utf8))
+        }
+        let api = try ProviderAPI(provider: .custom, baseURL: base, apiKey: "test-key", session: ProviderURLProtocol.session())
+        try await api.test(model: "my-model")
     }
 }

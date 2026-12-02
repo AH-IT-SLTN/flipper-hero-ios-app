@@ -1,6 +1,182 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Provider name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbietername"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du fournisseur"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del proveedor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do provedor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome del provider"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название провайдера"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва провайдера"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa dostawcy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı adı"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم المزوّد"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रदाता का नाम"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商名称"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダ名"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공업체 이름"
+          }
+        }
+      }
+    },
+    "A custom provider needs an OpenAI-compatible API over HTTPS. The key is only sent to the URL you enter here; the agent can switch to it but cannot change its URL." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein eigener Anbieter braucht eine OpenAI-kompatible API über HTTPS. Der Schlüssel wird nur an die hier eingetragene URL gesendet; der Agent kann zu ihm wechseln, aber seine URL nicht ändern."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fournisseur personnalisé nécessite une API compatible OpenAI en HTTPS. La clé n’est envoyée qu’à l’URL saisie ici ; l’agent peut basculer vers ce fournisseur mais ne peut pas modifier son URL."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un proveedor personalizado necesita una API compatible con OpenAI a través de HTTPS. La clave solo se envía a la URL que introduzcas aquí; el agente puede cambiar a él, pero no puede cambiar su URL."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um provedor personalizado precisa de uma API compatível com OpenAI via HTTPS. A chave só é enviada para a URL que você informar aqui; o agente pode mudar para ele, mas não pode alterar a URL."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un provider personalizzato richiede un’API compatibile con OpenAI su HTTPS. La chiave viene inviata solo all’URL inserito qui; l’agente può passare a questo provider ma non può cambiarne l’URL."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Своему провайдеру нужен OpenAI-совместимый API по HTTPS. Ключ отправляется только на указанный здесь URL; агент может переключиться на этого провайдера, но не может изменить его URL."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Власному провайдеру потрібен OpenAI-сумісний API через HTTPS. Ключ надсилається лише на URL, указаний тут; агент може перемкнутися на цього провайдера, але не може змінити його URL."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Własny dostawca wymaga API zgodnego z OpenAI przez HTTPS. Klucz jest wysyłany tylko na adres URL podany tutaj; agent może się na niego przełączyć, ale nie może zmienić jego adresu URL."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel bir sağlayıcı, HTTPS üzerinden OpenAI uyumlu bir API gerektirir. Anahtar yalnızca buraya girdiğiniz URL'ye gönderilir; ajan bu sağlayıcıya geçebilir ancak URL'sini değiştiremez."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج المزوّد المخصص إلى واجهة برمجة متوافقة مع OpenAI عبر HTTPS. يُرسل المفتاح فقط إلى عنوان URL الذي تدخله هنا؛ يمكن للوكيل التبديل إليه لكنه لا يستطيع تغيير عنوانه."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कस्टम प्रदाता के लिए HTTPS पर OpenAI-संगत API चाहिए। कुंजी केवल यहाँ दर्ज किए गए URL पर भेजी जाती है; एजेंट इस पर स्विच कर सकता है, लेकिन इसका URL नहीं बदल सकता।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义提供商需要通过 HTTPS 提供与 OpenAI 兼容的 API。密钥只会发送到你在此输入的 URL；智能体可以切换到它，但不能更改其 URL。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタムプロバイダには、HTTPS 経由の OpenAI 互換 API が必要です。キーはここに入力した URL にのみ送信されます。エージェントはこのプロバイダに切り替えられますが、URL は変更できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 지정 제공업체에는 HTTPS를 통한 OpenAI 호환 API가 필요합니다. 키는 여기에 입력한 URL로만 전송되며, 에이전트는 이 제공업체로 전환할 수 있지만 URL은 변경할 수 없습니다."
+          }
+        }
+      }
+    },
     "Usage analytics": {
       "extractionState": "manual",
       "localizations": {

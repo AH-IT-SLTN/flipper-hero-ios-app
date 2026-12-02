@@ -15,7 +15,9 @@ Exactly one class of exceptions, and it is deliberate:
   but they are marked `requiresExplicitConsent` and always show the user a permission dialog, even
   when YOLO or auto-approve is already on. Tightening (turning any of these off) needs no dialog.
 - **Credentials are out of reach.** No tool reads or writes provider API keys.
-  `get_app_settings` only reports whether one is stored.
+  `get_app_settings` only reports whether one is stored. The same goes for where a key is sent: the
+  agent can select the `custom` provider, but its name and base URL (any HTTPS host) are set only in
+  Settings, so the agent cannot redirect a stored key.
 - Connecting to and disconnecting from a Flipper is not a tool: the agent only exists while connected.
 
 Current mapping, keep it up to date:
@@ -31,7 +33,7 @@ Current mapping, keep it up to date:
 | Files: browse, open | `list_directory`, `read_file` |
 | Settings: YOLO, ask-after-reading, auto-approve medium | `set_yolo_mode`, `set_yolo_asks_after_reading`, `set_auto_approve_medium` (consent dialog when loosening) |
 | Settings: engagement mode arm dialog, banner, Live Activity | `set_engagement_mode` (consent dialog when arming) |
-| Settings: auto-connect, provider, model, regional API base URL | `set_auto_connect`, `set_ai_provider`, `set_model` |
+| Settings: auto-connect, provider (including selecting `custom`), model, regional API base URL | `set_auto_connect`, `set_ai_provider`, `set_model` (custom provider name and URL stay credential-only UI) |
 | Settings: model catalog, connection test | `list_models`, `test_model_connection` (uses a stored key; saving/removing keys remains credential-only UI) |
 | Settings: audit log | `get_audit_log` |
 | Settings: optional Rybbit usage statistics | `set_usage_analytics` (explicit consent before enabling); `get_app_settings` reports its state |

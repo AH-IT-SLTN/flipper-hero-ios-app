@@ -6,6 +6,7 @@ struct AISettingsSection: View {
     @State private var keyInput = ""
     @State private var modelName = ""
     @State private var baseURL = ""
+    @State private var customName = ""
     @State private var keyStored = false
     @State private var isTesting = false
     @State private var loaded = false
@@ -14,8 +15,10 @@ struct AISettingsSection: View {
 
     private var settings: AISettings {
         AISettings(provider: model.aiProvider, model: modelName.trimmingCharacters(in: .whitespacesAndNewlines),
-                   baseURL: baseURL.trimmingCharacters(in: .whitespacesAndNewlines))
+                   baseURL: baseURL.trimmingCharacters(in: .whitespacesAndNewlines),
+                   name: customName.trimmingCharacters(in: .whitespacesAndNewlines))
     }
+    private var isCustom: Bool { model.aiProvider == .custom }
     private var candidateKey: String {
         let entered = keyInput.trimmingCharacters(in: .whitespacesAndNewlines)
         if model.isDemo { return entered }
@@ -25,10 +28,23 @@ struct AISettingsSection: View {
     var body: some View {
         Section {
             Picker("Provider", selection: Binding(get: { model.aiProvider }, set: { model.selectProvider($0) })) {
-                ForEach(AIProvider.allCases) { provider in Text(verbatim: provider.name).tag(provider) }
+                ForEach(AIProvider.allCases) { provider in
+                    Text(verbatim: AISettings.load(provider, defaults: model.defaults).displayName).tag(provider)
+                }
             }
             .accessibilityIdentifier("aiProviderPicker")
             .disabled(isTesting || model.isBusy)
+
+            if isCustom {
+                TextField("Provider name", text: $customName)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier("aiCustomName")
+                    .disabled(isTesting || model.isBusy)
+                TextField("API base URL", text: $baseURL, prompt: Text(verbatim: "https://example.com/v1"))
+                    .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .accessibilityIdentifier("aiBaseURL")
+                    .disabled(isTesting || model.isBusy)
+            }
 
             SecureField(keyStored ? String(localized: "Key stored (enter a new one to replace)") : String(localized: "API key"), text: $keyInput)
                 .textContentType(.password).autocorrectionDisabled().textInputAutocapitalization(.never)
@@ -54,12 +70,16 @@ struct AISettingsSection: View {
                 .accessibilityIdentifier("aiModelID")
                 .disabled(isTesting || model.isBusy)
 
-            DisclosureGroup("API base URL") {
-                TextField("API base URL", text: $baseURL)
-                    .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
-                    .accessibilityIdentifier("aiBaseURL")
-                    .disabled(isTesting || model.isBusy)
-                Link("Provider documentation", destination: model.aiProvider.documentation)
+            if !isCustom {
+                DisclosureGroup("API base URL") {
+                    TextField("API base URL", text: $baseURL)
+                        .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
+                        .accessibilityIdentifier("aiBaseURL")
+                        .disabled(isTesting || model.isBusy)
+                    if let documentation = model.aiProvider.documentation {
+                        Link("Provider documentation", destination: documentation)
+                    }
+                }
             }
 
             Button {
@@ -88,6 +108,7 @@ struct AISettingsSection: View {
             }
             .accessibilityIdentifier("aiTestAndSave")
             .disabled(isTesting || model.isBusy || modelName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                      || (isCustom && baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                       || (!keyStored && keyInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) || model.isDemo)
 
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.danger) }
@@ -110,6 +131,9 @@ struct AISettingsSection: View {
                 Text("The key stays in the iOS Keychain on this iPhone. Your messages and the file contents the agent reads are sent to the model provider.")
                 Text("Saving sends a short test message. Provider charges may apply. Each provider keeps its own key and model.")
                 Text("Choose a model with tool calling. Images require vision support.")
+                if isCustom {
+                    Text("A custom provider needs an OpenAI-compatible API over HTTPS. The key is only sent to the URL you enter here; the agent can switch to it but cannot change its URL.")
+                }
             }
         }
         .onAppear { if !loaded { loadSettings(); loaded = true } }
@@ -117,6 +141,7 @@ struct AISettingsSection: View {
         .onChange(of: model.aiSettings) { if settings != model.aiSettings { loadSettings() } }
         .onChange(of: modelName) { verified = false; error = nil }
         .onChange(of: baseURL) { verified = false; error = nil }
+        .onChange(of: customName) { verified = false; error = nil }
         .onChange(of: keyInput) { if !keyInput.isEmpty { verified = false; error = nil } }
     }
 
@@ -124,6 +149,7 @@ struct AISettingsSection: View {
         let saved = model.aiSettings
         modelName = saved.model
         baseURL = saved.baseURL
+        customName = saved.name
         keyInput = ""
         keyStored = model.isDemo ? false : model.hasAPIKey
         verified = false
@@ -150,7 +176,9 @@ private struct AIModelPicker: View {
             if loading { ProgressView("Loading models…") }
             if let error {
                 Text(error).font(.footnote).foregroundStyle(.secondary)
-                Link("Provider documentation", destination: settings.provider.documentation)
+                if let documentation = settings.provider.documentation {
+                    Link("Provider documentation", destination: documentation)
+                }
             }
             if !loading && error == nil && filtered.isEmpty { Text("No matching models") }
             ForEach(filtered) { item in

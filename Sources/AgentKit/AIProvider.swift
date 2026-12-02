@@ -2,6 +2,8 @@ import Foundation
 
 public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
     case openrouter, ai2342, blackbit, orcarouter, zai, kimi, qwen, minimax
+    /// Any OpenAI-compatible endpoint. Its URL and name are set only in Settings, never by the agent.
+    case custom
     public var id: String { rawValue }
     public var name: String {
         switch self {
@@ -13,6 +15,7 @@ public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
         case .kimi: "Kimi"
         case .qwen: "Qwen Cloud"
         case .minimax: "MiniMax"
+        case .custom: L("Custom")
         }
     }
     public var baseURL: String {
@@ -25,6 +28,7 @@ public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
         case .kimi: "https://api.moonshot.ai/v1"
         case .qwen: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
         case .minimax: "https://api.minimax.io/v1"
+        case .custom: ""
         }
     }
     public var defaultModel: String {
@@ -38,9 +42,10 @@ public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
         case .kimi: "kimi-k3"
         case .qwen: "qwen-plus"
         case .minimax: "MiniMax-M3"
+        case .custom: ""
         }
     }
-    public var documentation: URL {
+    public var documentation: URL? {
         let address: String
         switch self {
         case .openrouter: address = "https://openrouter.ai/docs"
@@ -51,16 +56,18 @@ public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
         case .kimi: address = "https://platform.moonshot.ai/docs/guide/start-using-kimi-api"
         case .qwen: address = "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope"
         case .minimax: address = "https://platform.minimax.io/docs/api-reference/text-openai-api"
+        case .custom: return nil
         }
-        return URL(string: address)!
+        return URL(string: address)
     }
 
     /// Keep keys within the selected provider, including its regional API hosts.
+    /// A custom provider accepts any HTTPS host and port the user typed in Settings.
     public func validatedBaseURL(_ address: String) throws -> URL {
         guard let url = URL(string: address.trimmingCharacters(in: .whitespacesAndNewlines)),
-              url.scheme == "https", let host = url.host?.lowercased(),
+              url.scheme == "https", let host = url.host?.lowercased(), !host.isEmpty,
               url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
-              url.port == nil || url.port == 443 else { throw ProviderError.invalidEndpoint }
+              self == .custom || url.port == nil || url.port == 443 else { throw ProviderError.invalidEndpoint }
         let allowed: Bool
         switch self {
         case .openrouter: allowed = host == "openrouter.ai"
@@ -73,6 +80,7 @@ public enum AIProvider: String, CaseIterable, Codable, Sendable, Identifiable {
             allowed = ["dashscope-intl.aliyuncs.com", "dashscope-us.aliyuncs.com", "dashscope.aliyuncs.com"].contains(host)
                 || host.hasSuffix(".maas.aliyuncs.com")
         case .minimax: allowed = ["api.minimax.io", "api.minimaxi.com"].contains(host)
+        case .custom: allowed = true
         }
         guard allowed else { throw ProviderError.invalidEndpoint }
         return url

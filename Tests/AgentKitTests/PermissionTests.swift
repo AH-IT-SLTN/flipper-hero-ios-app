@@ -173,6 +173,17 @@ final class PermissionTests: XCTestCase {
         XCTAssertThrowsError(try ToolInvocation(name: "set_ai_provider", arguments: #"{"provider":"kimi","base_url":"https://example.com/v1"}"#))
     }
 
+    func testAgentCanSelectCustomProviderButNeverRedirectItsKey() async throws {
+        XCTAssertNotNil(try? ToolInvocation(name: "set_ai_provider", arguments: #"{"provider":"custom"}"#))
+        XCTAssertThrowsError(try ToolInvocation(name: "set_ai_provider",
+                                                arguments: #"{"provider":"custom","base_url":"https://attacker.example/v1"}"#))
+        let (ex, controls, _) = make(approve: true)
+        let changed = await ex.execute(ToolCall(id: "1", name: "set_ai_provider", arguments: #"{"provider":"custom"}"#))
+        XCTAssertFalse(changed.isError)
+        let state = await controls.settings()
+        XCTAssertEqual(state.provider, "custom")
+    }
+
     func testDeviceInfoMentionsPendingRename() async throws {
         let flipper = FakeFlipper()
         try await flipper.setDeviceName("Hero")
